@@ -10,7 +10,7 @@ const ProjectsSection: React.FC = () => {
   const t = translations[language];
 
   return (
-    <section id="projects" className="paper-section-alt section-spacing reveal-section">
+    <section id="projects" className="paper-section-alt section-spacing">
       <div className="section-frame">
         <div className="mb-20 grid gap-10 lg:grid-cols-[1fr_0.7fr] lg:items-end">
           <div>
@@ -30,7 +30,7 @@ const ProjectsSection: React.FC = () => {
           <Button
             variant="outline"
             size="lg"
-            className="focus-ring h-auto rounded-none border-black bg-transparent px-6 py-4 text-black hover:bg-black hover:text-white"
+            className="focus-ring h-auto rounded-full border-black/30 bg-transparent px-6 py-4 text-black hover:bg-black hover:text-white"
             onClick={() => window.open("https://github.com/Hacanaval", "_blank")}
           >
             <Github size={19} />

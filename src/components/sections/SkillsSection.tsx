@@ -16,18 +16,18 @@ interface SkillsToggleProps {
 }
 
 const SkillsToggle: React.FC<SkillsToggleProps> = ({ technical, productLabel, technicalLabel, onSelect, className = "" }) => (
-  <div className={`grid grid-cols-2 border border-white/20 p-1 ${className}`}>
+  <div data-second={technical} className={`segment grid grid-cols-2 rounded-full border border-white/15 bg-white/5 p-1 ${className}`}>
     <Button
       variant="ghost"
-      onClick={() => onSelect(false)}
-      className={`h-auto rounded-none px-4 py-4 text-xs ${!technical ? "bg-[var(--signal)] text-[var(--ink)] hover:bg-[var(--signal)]" : "text-white/55 hover:bg-white/10 hover:text-white"}`}
+      aria-pressed={!technical} onClick={() => onSelect(false)}
+      className={`h-auto rounded-full px-2 py-3 whitespace-normal text-xs ${!technical ? "text-[var(--ink)] hover:text-[var(--ink)] hover:bg-transparent" : "text-white/70 hover:bg-white/10 hover:text-white"}`}
     >
       {productLabel}
     </Button>
     <Button
       variant="ghost"
-      onClick={() => onSelect(true)}
-      className={`h-auto rounded-none px-4 py-4 text-xs ${technical ? "bg-[var(--signal)] text-[var(--ink)] hover:bg-[var(--signal)]" : "text-white/55 hover:bg-white/10 hover:text-white"}`}
+      aria-pressed={technical} onClick={() => onSelect(true)}
+      className={`h-auto rounded-full px-2 py-3 whitespace-normal text-xs ${technical ? "text-[var(--ink)] hover:text-[var(--ink)] hover:bg-transparent" : "text-white/70 hover:bg-white/10 hover:text-white"}`}
     >
       {technicalLabel}
     </Button>
@@ -44,15 +44,15 @@ const SkillsSection: React.FC = () => {
   const selectFromBottom = (nextTechnical: boolean) => {
     setTechnical(nextTechnical);
     requestAnimationFrame(() => {
-      document.getElementById("skills")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("skills")?.scrollIntoView({ block: "start" });
     });
   };
 
   return (
-    <section id="skills" className="ink-section section-spacing-large reveal-section">
+    <section id="skills" className="ink-section section-spacing-large">
       <div className="section-frame">
-        <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-24">
-          <div>
+        <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-14">
+          <div className="lg:sticky lg:top-28 lg:self-start">
             <p className="section-kicker text-[var(--signal)]">03 / {t.sectionLabels.capabilities}</p>
             <h2 className="section-heading text-white">{t.skillsTitle}</h2>
             <SkillsToggle
@@ -68,13 +68,13 @@ const SkillsSection: React.FC = () => {
             {skills.map((skill, index) => {
               const Icon = icons[index];
               return (
-                <article key={skill.title} className="group grid gap-4 border-b border-white/20 py-6 sm:grid-cols-[42px_0.7fr_1.3fr] sm:items-start sm:gap-6">
-                  <span className="font-mono text-[10px] text-white/30">0{index + 1}</span>
+                <article key={skill.title} className="skill-entry grid gap-4 border-b border-white/15 py-6 sm:grid-cols-[24px_minmax(11rem,.85fr)_1.15fr] sm:items-start sm:gap-5">
+                  <span className="font-mono text-[10px] text-white/60">0{index + 1}</span>
                   <div className="flex items-center gap-3">
-                    <Icon size={19} className="text-[var(--signal)]" />
+                    <Icon size={19} className="shrink-0 text-[var(--signal)]" />
                     <h3 className="font-semibold tracking-[-0.02em] text-white">{skill.title}</h3>
                   </div>
-                  <p className="text-body-small text-white/62">{skill.description}</p>
+                  <p className="text-body-small text-white/75">{skill.description}</p>
                 </article>
               );
             })}

@@ -12,7 +12,7 @@ interface TimelineItemProps {
 
 const TimelineItem: React.FC<TimelineItemProps> = ({ title, place, period, index }) => (
   <article className="grid gap-4 border-t border-white/20 py-7 sm:grid-cols-[52px_1fr_auto] sm:items-start sm:gap-7">
-    <span className="font-mono text-[10px] text-white/30">0{index + 1}</span>
+    <span className="font-mono text-[10px] text-white/60">0{index + 1}</span>
     <div>
       <h3 className="text-xl font-semibold leading-tight tracking-[-0.025em] text-white sm:text-2xl">{title}</h3>
       <p className="mt-2 text-sm text-white/55">{place}</p>
@@ -33,7 +33,7 @@ const EducationSection: React.FC = () => {
   ];
 
   return (
-    <section id="education" className="ink-section section-spacing reveal-section">
+    <section id="education" className="ink-section section-spacing">
       <div className="section-frame">
         <div className="grid gap-12 lg:grid-cols-[0.62fr_1.38fr] lg:gap-24">
           <div>

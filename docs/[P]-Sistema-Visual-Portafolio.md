@@ -1,12 +1,20 @@
 # Sistema visual del portafolio de Hugo Canaval
 
 **Proyecto:** cv-hugo-canaval
-**Última actualización:** 2026-08-27
+**Última actualización:** 2026-12-24
 **Estado:** Implementado y publicado
 
 Este documento registra la dirección visual implementada para el portafolio. El contenido público en español e inglés permanece como fuente aprobada y no depende de este sistema para conservar su significado.
 
 La dirección es una implementación pública del sistema de marca Hugo. Comparte paleta, voz, geometría y principios editoriales con la marca; documenta aquí únicamente las decisiones específicas de la aplicación React.
+
+## Rediseño aprobado
+
+La propuesta del 24 de diciembre de 2026 conserva la paleta y la numeración. La lámpara de lava usa una máscara SVG que conserva sus proporciones al cambiar de tamaño. Es cobalto en la portada y verde señal en el inicio. Puede pausarse y se muestra estática con movimiento reducido. El perfil extenso se lee bajo las acciones, alineado a la izquierda para evitar huecos entre palabras. Cada caso destaca un resultado ya publicado en un bloque cobalto. Los selectores de idioma y capacidades usan un indicador deslizante. Los títulos de perfil y capacidades acompañan el recorrido en escritorio.
+
+El contacto despliega cuatro burbujas en arco mediante Radix Popover, cada una con un enlace y su propio botón de copia. El primer enlace recibe el foco. Escape devuelve el foco al botón de origen. El desplazamiento nativo y las transiciones CSS respetan la preferencia de movimiento reducido. El contenido se muestra sin esperar al desplazamiento.
+
+Las secciones siguientes documentan decisiones anteriores que deben leerse junto con el rediseño aprobado.
 
 ## Relación entre marca e implementación
 

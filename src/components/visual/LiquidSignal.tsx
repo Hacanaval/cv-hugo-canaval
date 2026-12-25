@@ -1,37 +1,42 @@
-import React, { useId } from "react";
-import { cn } from "@/lib/utils";
+import { useId, useState } from "react";
+import { Pause, Play } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
-interface LiquidSignalProps {
-  className?: string;
-  inverse?: boolean;
-}
-
-const LiquidSignal: React.FC<LiquidSignalProps> = ({ className, inverse = false }) => {
-  const filterId = useId().replace(/:/g, "");
-  const color = inverse ? "#c7f36b" : "#3346f5";
+export default function LiquidSignal() {
+  const id = useId().replace(/:/g, "");
+  const { language } = useLanguage();
+  const [paused, setPaused] = useState(false);
+  const label = language === "es"
+    ? (paused ? "Reanudar animación" : "Pausar animación")
+    : (paused ? "Resume animation" : "Pause animation");
 
   return (
-    <svg aria-hidden="true" className={cn("pointer-events-none select-none", className)} viewBox="0 0 220 220" role="presentation">
-      <defs>
-        <filter id={filterId} x="-35%" y="-35%" width="170%" height="170%">
-          <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur" />
-          <feColorMatrix
-            in="blur"
-            mode="matrix"
-            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"
-            result="goo"
-          />
-          <feComposite in="SourceGraphic" in2="goo" operator="atop" />
-        </filter>
-      </defs>
-      <g filter={`url(#${filterId})`} fill={color}>
-        <circle className="liquid-blob-primary" cx="88" cy="105" r="58" />
-        <circle className="liquid-blob-secondary" cx="145" cy="92" r="42" />
-        <circle cx="137" cy="148" r="29" opacity="0.92" />
-      </g>
-      <circle cx="159" cy="45" r="7" fill={color} />
-    </svg>
+    <div className="signal" data-paused={paused}>
+      <svg aria-hidden="true" viewBox="0 0 300 264">
+        <defs>
+          <filter id={id + "liquid"} colorInterpolationFilters="sRGB">
+            <feGaussianBlur stdDeviation="6" />
+            <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" />
+          </filter>
+          <mask id={id + "shape"}>
+            <g filter={`url(#${id}liquid)`} fill="white">
+              <ellipse className="lava-base" cx="122" cy="146" rx="88" ry="75" />
+              <ellipse className="lava-crest" cx="193" cy="109" rx="60" ry="71" />
+              <circle className="lava-rise" cx="79" cy="53" r="23" />
+              <circle className="lava-sink" cx="222" cy="201" r="30" />
+            </g>
+          </mask>
+          <linearGradient id={id + "light"} x1=".3" y1=".04" x2=".68" y2=".96">
+            <stop stopColor="var(--lava-light)" />
+            <stop offset=".45" stopColor="var(--lava-color)" />
+            <stop offset="1" stopColor="var(--lava-shadow)" />
+          </linearGradient>
+        </defs>
+        <rect width="300" height="264" mask={`url(#${id}shape)`} fill={`url(#${id}light)`} />
+      </svg>
+      <button type="button" onClick={() => setPaused(!paused)} aria-label={label} className="motion-control">
+        {paused ? <Play size={14} /> : <Pause size={14} />}
+      </button>
+    </div>
   );
-};
-
-export default LiquidSignal;
+}

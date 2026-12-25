@@ -33,10 +33,10 @@ const CoursesSection: React.FC = () => {
   ];
 
   return (
-    <section id="courses" className="paper-section section-spacing reveal-section">
+    <section id="courses" className="paper-section section-spacing">
       <div className="section-frame">
-        <div className="grid gap-12 lg:grid-cols-[0.62fr_1.38fr] lg:gap-24">
-          <div>
+        <div className="grid gap-8 lg:grid-cols-[.85fr_1.15fr] lg:gap-14">
+          <div className="lg:sticky lg:top-28 lg:self-start">
             <p className="section-kicker text-[var(--cobalt)]">06 / {t.sectionLabels.learning}</p>
             <h2 className="section-heading">{t.coursesTitle}</h2>
           </div>
@@ -46,18 +46,18 @@ const CoursesSection: React.FC = () => {
               <button
                 key={course.title}
                 type="button"
-                className="focus-ring group grid w-full gap-4 border-b border-[var(--line)] py-6 text-left sm:grid-cols-[42px_1fr_auto] sm:items-center sm:gap-7"
+                className="course-row focus-ring group grid w-full gap-3 border-b border-[var(--line)] py-6 text-left sm:grid-cols-[24px_1fr_auto] sm:items-center sm:gap-4"
                 onClick={() => setSelectedCourse(course)}
               >
-                <span className="font-mono text-[10px] text-black/35">0{index + 1}</span>
+                <span className="font-mono text-[10px] text-black/60">0{index + 1}</span>
                 <div>
                   <h3 className="text-lg font-semibold tracking-[-0.025em] transition-colors group-hover:text-[var(--cobalt)] sm:text-xl">{course.title}</h3>
-                  <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-black/45">
+                  <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-black/65">
                     {course.topics?.map((topic) => <span key={topic}>{topic}</span>)}
                   </div>
                 </div>
-                <span className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.16em] text-black/50">
-                  {course.platform}<span className="text-lg text-[var(--cobalt)]">↗</span>
+                <span className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.16em] text-black/65">
+                  {course.platform}<span className="course-arrow" aria-hidden="true">↗</span>
                 </span>
               </button>
             ))}
@@ -65,7 +65,7 @@ const CoursesSection: React.FC = () => {
         </div>
 
         <Dialog open={!!selectedCourse} onOpenChange={(open) => !open && setSelectedCourse(null)}>
-          <DialogContent className="max-h-[85vh] overflow-y-auto rounded-none border-black/20 bg-[var(--paper-bright)] text-[var(--ink)] sm:max-w-3xl">
+          <DialogContent className="max-h-[85vh] grid-cols-1 overflow-y-auto !rounded-3xl max-sm:w-[92vw] border-black/20 bg-[var(--paper-bright)] text-[var(--ink)] sm:max-w-3xl">
             <DialogHeader className="border-b border-black/15 pb-5">
               <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--cobalt)]">{selectedCourse?.platform}</span>
               <DialogTitle className="pr-8 text-2xl font-semibold tracking-[-0.035em] sm:text-3xl">{selectedCourse?.title}</DialogTitle>
@@ -73,15 +73,15 @@ const CoursesSection: React.FC = () => {
             <DialogDescription asChild>
               <div className="text-black/70">
               {selectedCourse?.url && (
-                <a href={selectedCourse.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-2 border-b border-[var(--cobalt)] pb-1 text-sm font-medium text-[var(--cobalt)]">
-                  {selectedCourse.url} <ExternalLink size={14} />
+                <a href={selectedCourse.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex max-w-full items-center gap-2 border-b border-[var(--cobalt)] pb-1 text-sm font-medium text-[var(--cobalt)]">
+                  <span>{selectedCourse.url}</span><ExternalLink className="shrink-0" size={14} />
                 </a>
               )}
               <div className="body-copy mt-7 whitespace-pre-line text-base leading-relaxed">
                 {selectedCourse?.description.split("\n").map((paragraph) => <p key={paragraph} className="mb-4">{paragraph}</p>)}
               </div>
               <div className="mt-7 flex flex-wrap gap-2 border-t border-black/15 pt-5">
-                {selectedCourse?.topics?.map((topic) => <span key={topic} className="border border-black/20 px-3 py-1.5 text-xs">{topic}</span>)}
+                {selectedCourse?.topics?.map((topic) => <span key={topic} className="rounded-full border border-black/20 px-3 py-1.5 text-xs">{topic}</span>)}
               </div>
               </div>
             </DialogDescription>

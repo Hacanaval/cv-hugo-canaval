@@ -1,63 +1,28 @@
-
-import React from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { translations } from "@/utils/translations";
-import { cn } from "@/lib/utils";
 
 interface NavigationProps {
-  className?: string;
-  activeSection?: string;
-  onNavClick?: (href: string) => void;
+  sections: string[];
+  activeSection: string;
+  onSelect?: () => void;
 }
 
-const Navigation: React.FC<NavigationProps> = ({ className, activeSection = "home", onNavClick }) => {
+export default function Navigation({ sections, activeSection, onSelect }: NavigationProps) {
   const { language } = useLanguage();
   const t = translations[language];
-
-  const navItems = [
-    { label: t.home, href: "#home" },
-    { label: t.about, href: "#about" },
-    { label: t.skills, href: "#skills" },
-    { label: t.projects, href: "#projects" },
-    { label: t.education, href: "#education" },
-    { label: t.coursesTitle, href: "#courses" },
-    { label: t.objective, href: "#objective" },
-    { label: t.contact, href: "#contact" },
-  ];
-
-  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    if (onNavClick) {
-      onNavClick(href);
-    } else {
-      const element = document.querySelector(href);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-  };
+  const labels = [t.home, t.about, t.skills, t.projects, t.education, t.coursesTitle, t.objective, t.contact];
 
   return (
-    <nav className={cn("mx-auto", className)} aria-label="Primary">
-      <ul className="flex items-center gap-1">
-        {navItems.map((item) => (
-          <li key={item.href}>
-            <a
-              href={item.href}
-              className={`focus-ring relative px-2.5 py-2 text-[11px] font-medium transition-colors lg:px-3 ${
-                activeSection === item.href.substring(1) 
-                  ? "text-white after:absolute after:inset-x-2.5 after:bottom-0 after:h-px after:bg-[var(--signal)]"
-                  : "text-white/55 hover:text-white"
-              }`}
-              onClick={(e) => handleClick(e, item.href)}
-            >
-              {item.label}
-            </a>
-          </li>
-        ))}
-      </ul>
+    <nav className={onSelect ? "flex flex-col" : "hidden lg:flex"} aria-label={language === "es" ? "Principal" : "Primary"}>
+      {sections.map((id, index) => (
+        <a key={id} href={`#${id}`} aria-current={activeSection === id ? "location" : undefined}
+          className={`text-white/70 transition-colors hover:text-white aria-[current=location]:text-[var(--signal)] ${onSelect
+            ? "border-b border-white/15 py-4 text-lg"
+            : "rounded-full px-2.5 py-2 text-xs font-medium xl:px-4 xl:text-[13px]"}`}
+          onClick={onSelect}>
+          {labels[index]}
+        </a>
+      ))}
     </nav>
   );
-};
-
-export default Navigation;
+}

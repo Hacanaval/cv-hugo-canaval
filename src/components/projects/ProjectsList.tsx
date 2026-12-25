@@ -10,7 +10,7 @@ const ProjectsList: React.FC = () => {
   return (
     <div>
       {t.projectCases.map((project, index) => (
-        <ProjectCard key={project.title} {...project} index={index} resultsLabel={t.resultsLabel} technologiesLabel={t.technologiesLabel} />
+        <ProjectCard caseLabel={language === "es" ? "Caso" : "Case"} key={project.title} {...project} index={index} resultsLabel={t.resultsLabel} technologiesLabel={t.technologiesLabel} />
       ))}
     </div>
   );

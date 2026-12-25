@@ -1,10 +1,16 @@
 # Estado operativo del portafolio
 
 **Proyecto:** cv-hugo-canaval
-**Última actualización:** 2026-08-27
+**Última actualización:** 2026-12-24
 **Estado:** Producción
 
 Este archivo resume la versión activa, el despliegue y las verificaciones necesarias para operar el portafolio público.
+
+## Rediseño aprobado del 24 de diciembre de 2026
+
+Hugo aprobó el rediseño local y autorizó su publicación. La versión desplegada sigue siendo la referencia de contenido en ambos idiomas. El cuarto caso conserva la medición pública de producción. La validación offline de los archivos de contenido corresponde a otra medición.
+
+[VERIFIED] En Chromium local se probaron inicio, idiomas, menú, anclas, capacidades, cursos y los dos contactos. Las pruebas incluyeron 1280 × 720 con ratón y 390 × 844 con entrada táctil emulada y movimiento reducido. Se verificaron los destinos del CV y los cuatro canales sin iniciar conversaciones, además de copia, teclado, Escape, retorno del foco y cierre exterior. Se comprobó el ajuste de palabras en 37 anchos entre 320 y 1920 px en ambos idiomas. La lámpara de lava mantuvo su proporción y separación del contenido en 14 tamaños de ventana. Falta la revisión en un iPhone físico.
 
 ## Producción activa
 
