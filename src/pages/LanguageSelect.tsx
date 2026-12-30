@@ -10,7 +10,7 @@ export default function LanguageSelect() {
     <main className="cover ink-section">
       <div className="section-frame flex min-h-svh flex-col">
         <header className="cover-meta">
-          <div><img src="/favicon.svg" alt="" width="39" />Portfolio / 2026</div>
+          <div><img src="/favicon.svg" alt="" width="39" />Portfolio / 2027</div>
           <div><MapPin size={14} />Cali, Colombia</div>
         </header>
         <div className="intro">

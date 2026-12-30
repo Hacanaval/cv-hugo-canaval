@@ -29,7 +29,7 @@ const ContactSection: React.FC = () => {
         </div>
 
         <div className="mt-20 flex justify-end border-t border-white/20 pt-7">
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/60">© {new Date().getFullYear()} · {t.footerText}</p>
+          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/60">© {Math.max(2027, new Date().getFullYear())} · {t.footerText}</p>
         </div>
       </div>
     </footer>

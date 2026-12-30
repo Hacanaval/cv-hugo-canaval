@@ -8,7 +8,11 @@ Este archivo resume la versión activa, el despliegue y las verificaciones neces
 
 ## Ajustes visuales del 30 de diciembre de 2026
 
-La foto de perfil permanece a color y la flecha de cursos usa un icono SVG para evitar que iPhone la muestre como emoji. La compilación local y lint finalizaron; lint conservó 15 advertencias previas. La auditoría de dependencias reportó 19 vulnerabilidades (13 moderadas, 4 altas y 2 críticas) que requieren revisión independiente. La comprobación visual en iPhone sigue pendiente.
+La foto de perfil permanece a color y la flecha de cursos usa un icono SVG para evitar que iPhone la muestre como emoji. La comprobación visual en iPhone sigue pendiente.
+
+## Actualización del portafolio
+
+La versión preparada actualiza el año mostrado a 2027, mejora la lectura de algunos textos y conserva las rutas principales. Las direcciones inexistentes reciben una página 404 bilingüe. La validación de publicación se confirma tras el despliegue.
 
 ## Rediseño aprobado del 24 de diciembre de 2026
 
@@ -25,8 +29,8 @@ Hugo aprobó el rediseño local y autorizó su publicación. La versión despleg
 | Hosting | Vercel |
 | URL | <https://cv-hugo-canaval.vercel.app/> |
 | Runtime | Node.js `22.x` |
-| Build | Vite `8.2.2` |
-| Router | React Router DOM `7.18.2` |
+| Build | Vite `8.4.6` |
+| Router | React Router DOM `7.18.8` |
 | Checkpoint anterior | `pre-expediente-producto-2026-08-27` |
 
 ## Contenido activo
@@ -62,7 +66,7 @@ El repositorio público contiene únicamente contexto operativo y de implementac
 
 ## Despliegue
 
-Vercel instala con `npm ci`, ejecuta `npm run build` y publica `dist`. La reescritura hacia `index.html` permite abrir y recargar rutas de la SPA. Los archivos bajo `/assets/` usan caché inmutable.
+Vercel instala con `npm ci`, ejecuta `npm run build` y publica `dist`. La reescritura de `/home` permite abrir y recargar la aplicación. Las rutas no reconocidas reciben `404.html`. Los archivos bajo `/assets/` usan caché inmutable.
 
 El despliegue se activa automáticamente al hacer push a `main`. La publicación no depende de GitHub Pages ni de un comando local de Vercel.
 

@@ -17,7 +17,7 @@ export default function HeroSection() {
       <div className="section-frame flex min-h-svh flex-col pt-20">
         <div className="intro">
           <div className="intro-title">
-            <p className="eyebrow">Portfolio / 2026</p>
+            <p className="eyebrow">Portfolio / 2027</p>
             <h1><span className="mb-3 block text-2xl font-normal tracking-tight text-white/70 sm:text-3xl">{greeting}</span>Hugo<br />Canaval<span className="period">.</span></h1>
             <h2 className="identity">{t.welcomeSubtitle}</h2>
           </div>

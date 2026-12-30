@@ -8,6 +8,7 @@ Implementa públicamente la identidad `Product Management · Data Science · AI 
 
 ## Estado
 
+- El portafolio presenta el año 2027 y conserva sus rutas de inicio y contenido.
 - La foto de perfil se muestra a color y la flecha de cursos usa un icono vectorial para evitar su representación como emoji en iPhone.
 - Sitio publicado en <https://cv-hugo-canaval.vercel.app/>.
 - Rama de producción: `main` en `Hacanaval/cv-hugo-canaval`.
