@@ -12,10 +12,10 @@ interface TimelineItemProps {
 
 const TimelineItem: React.FC<TimelineItemProps> = ({ title, place, period, index }) => (
   <article className="grid gap-4 border-t border-white/20 py-7 sm:grid-cols-[52px_1fr_auto] sm:items-start sm:gap-7">
-    <span className="font-mono text-[10px] text-white/60">0{index + 1}</span>
+    <span className="font-mono text-[10px] text-white/85">0{index + 1}</span>
     <div>
       <h3 className="text-xl font-semibold leading-tight tracking-[-0.025em] text-white sm:text-2xl">{title}</h3>
-      <p className="mt-2 text-sm text-white/55">{place}</p>
+      <p className="mt-2 text-sm text-white/85">{place}</p>
     </div>
     <div className="flex items-center gap-3 font-mono text-[11px] text-[var(--signal)]">
       <GraduationCap size={17} />{period}

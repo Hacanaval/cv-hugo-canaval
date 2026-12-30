@@ -334,7 +334,7 @@ header nav a[aria-current]::after { transform: scaleX(1); }
       animation-range: entry 0% entry 35%;
     }
     @keyframes enter-section {
-      from { opacity: .68; translate: 0 12px; }
+      from { opacity: 1; translate: 0 12px; }
     }
   }
   .skill-entry { animation: arrive .35s ease-out; }
