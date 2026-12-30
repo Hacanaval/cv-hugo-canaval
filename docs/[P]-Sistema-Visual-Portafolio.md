@@ -1,7 +1,7 @@
 # Sistema visual del portafolio de Hugo Canaval
 
 **Proyecto:** cv-hugo-canaval
-**Última actualización:** 2026-12-24
+**Última actualización:** 2026-12-30
 **Estado:** Implementado y publicado
 
 Este documento registra la dirección visual implementada para el portafolio. El contenido público en español e inglés permanece como fuente aprobada y no depende de este sistema para conservar su significado.
@@ -79,6 +79,7 @@ Los criterios de Emil Kowalski influyeron en la duración de las transiciones, l
 
 ## Ajustes derivados de la revisión visual
 
+- La foto de perfil permanece a color. La flecha de cursos usa un SVG para conservar el trazo en móvil y escritorio, sin depender de la fuente o los emoji del dispositivo.
 - Se retiraron las cuadrículas decorativas de los fondos oscuros y claros. La diferenciación depende ahora del color, la tipografía, las reglas y el espacio.
 - Los textos largos del cuerpo usan justificación completa sin guiones automáticos ni división interna de palabras. Títulos, etiquetas, navegación y resultados conservan su alineación propia.
 - El selector de producto y capacidades técnicas se duplicó al final de la sección para evitar que el usuario tenga que retroceder manualmente. Al usar el selector inferior, la vista cambia y vuelve al inicio de la sección.

@@ -4,10 +4,11 @@ Sitio público bilingüe de Hugo Canaval. Presenta su trabajo en producto, datos
 
 Implementa públicamente la identidad `Product Management · Data Science · AI Builder`. Su concepto, **expediente de producto**, traduce la marca Hugo a una experiencia web basada en decisiones y evidencia.
 
-**Última actualización:** 2026-12-24
+**Última actualización:** 2026-12-30
 
 ## Estado
 
+- La foto de perfil se muestra a color y la flecha de cursos usa un icono vectorial para evitar su representación como emoji en iPhone.
 - Sitio publicado en <https://cv-hugo-canaval.vercel.app/>.
 - Rama de producción: `main` en `Hacanaval/cv-hugo-canaval`.
 - Contenido ES/EN y sistema visual **expediente de producto** aprobados.

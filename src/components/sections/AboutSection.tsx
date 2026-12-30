@@ -21,7 +21,7 @@ const AboutSection: React.FC = () => {
               <img
                 src="/lovable-uploads/hugo-profile-2024.png"
                 alt="Hugo Canaval"
-                className="relative rounded-[2rem] aspect-[4/5] w-full object-cover grayscale transition-[filter] duration-500 hover:grayscale-0"
+                className="relative rounded-[2rem] aspect-[4/5] w-full object-cover"
               />
             </div>
           </div>

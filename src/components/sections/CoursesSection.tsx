@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { translations } from "@/utils/translations";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { ExternalLink } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 
 interface CourseData {
   title: string;
@@ -57,7 +57,7 @@ const CoursesSection: React.FC = () => {
                   </div>
                 </div>
                 <span className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.16em] text-black/65">
-                  {course.platform}<span className="course-arrow" aria-hidden="true">↗</span>
+                  {course.platform}<span className="course-arrow" aria-hidden="true"><ArrowUpRight size={20} strokeWidth={1} /></span>
                 </span>
               </button>
             ))}

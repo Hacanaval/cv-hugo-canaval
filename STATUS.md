@@ -1,10 +1,14 @@
 # Estado operativo del portafolio
 
 **Proyecto:** cv-hugo-canaval
-**Última actualización:** 2026-12-24
+**Última actualización:** 2026-12-30
 **Estado:** Producción
 
 Este archivo resume la versión activa, el despliegue y las verificaciones necesarias para operar el portafolio público.
+
+## Ajustes visuales del 30 de diciembre de 2026
+
+La foto de perfil permanece a color y la flecha de cursos usa un icono SVG para evitar que iPhone la muestre como emoji. La compilación local y lint finalizaron; lint conservó 15 advertencias previas. La auditoría de dependencias reportó 19 vulnerabilidades (13 moderadas, 4 altas y 2 críticas) que requieren revisión independiente. La comprobación visual en iPhone sigue pendiente.
 
 ## Rediseño aprobado del 24 de diciembre de 2026
 
